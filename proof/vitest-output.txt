@@ -1,0 +1,45 @@
+
+ RUN  v5.1.2 C:/Users/Yusuf Abdi/Desktop/Projects/Upwork-Agentic/portfolio/saas-dashboard
+
+ ✓ tests/unit/session.test.ts > signed session cookie > round-trips a valid token 83ms
+ ✓ tests/unit/session.test.ts > signed session cookie > rejects a token signed with another secret 9ms
+ ✓ tests/unit/session.test.ts > signed session cookie > rejects a token whose payload was edited 4ms
+ ✓ tests/unit/session.test.ts > signed session cookie > rejects an expired token 6ms
+ ✓ tests/unit/session.test.ts > signed session cookie > rejects junk 0ms
+ ✓ tests/unit/session.test.ts > post-login redirect > only allows same-site paths 1ms
+ ✓ tests/unit/metrics.test.ts > active customers > counts a customer from their signup day 3ms
+ ✓ tests/unit/metrics.test.ts > active customers > stops counting a customer on their churn day 0ms
+ ✓ tests/unit/metrics.test.ts > active customers > counts actives at month end 1ms
+ ✓ tests/unit/metrics.test.ts > MRR > uses the plan in effect on the date 1ms
+ ✓ tests/unit/metrics.test.ts > MRR > sums the monthly price of active customers only 2ms
+ ✓ tests/unit/metrics.test.ts > MRR > is zero before anyone signs up 1ms
+ ✓ tests/unit/metrics.test.ts > MRR > accepts a custom price table 0ms
+ ✓ tests/unit/metrics.test.ts > churn rate > divides churned customers by customers active at the start 1ms
+ ✓ tests/unit/metrics.test.ts > churn rate > does not let new signups inflate the base 1ms
+ ✓ tests/unit/metrics.test.ts > churn rate > is zero when the starting base is empty 1ms
+ ✓ tests/unit/metrics.test.ts > churn rate > is zero in a month with no cancellations 0ms
+ ✓ tests/unit/metrics.test.ts > ARPU > divides MRR by active customers 0ms
+ ✓ tests/unit/metrics.test.ts > ARPU > is zero with no customers instead of NaN or Infinity 0ms
+ ✓ tests/unit/metrics.test.ts > monthly series and period summary > builds one point per month 1ms
+ ✓ tests/unit/metrics.test.ts > monthly series and period summary > compares point metrics with the month before the period 1ms
+ ✓ tests/unit/metrics.test.ts > monthly series and period summary > averages monthly churn over the period 0ms
+ ✓ tests/unit/metrics.test.ts > monthly series and period summary > reports no comparison when the period reaches past the data 0ms
+ ✓ tests/unit/metrics.test.ts > monthly series and period summary > computes percent change safely 0ms
+ ✓ tests/unit/billing-and-profile.test.ts > billing mode > uses demo mode with no env 7ms
+ ✓ tests/unit/billing-and-profile.test.ts > billing mode > refuses live keys 0ms
+ ✓ tests/unit/billing-and-profile.test.ts > billing mode > needs every price ID 1ms
+ ✓ tests/unit/billing-and-profile.test.ts > billing mode > uses Stripe test mode when the key and prices are set 3ms
+ ✓ tests/unit/billing-and-profile.test.ts > profile validation > accepts a valid profile 4ms
+ ✓ tests/unit/billing-and-profile.test.ts > profile validation > flags each bad field with a specific message 2ms
+ ✓ tests/unit/data.test.ts > seeded demo data > is identical for the same seed 124ms
+ ✓ tests/unit/data.test.ts > seeded demo data > changes with the seed 52ms
+ ✓ tests/unit/data.test.ts > seeded demo data > has 500 customers across 18 reporting months 3ms
+ ✓ tests/unit/data.test.ts > seeded demo data > has unique ids and emails on reserved example domains 4ms
+ ✓ tests/unit/data.test.ts > seeded demo data > keeps each customer history consistent 131ms
+ ✓ tests/unit/data.test.ts > seeded demo data > agrees between the customer table and the MRR KPI 3ms
+
+ Test Files  4 passed (4)
+      Tests  36 passed (36)
+   Start at  12:38:00
+   Duration  1.40s (tests 38%, transform 30%, import 26%, worker 6%)
+

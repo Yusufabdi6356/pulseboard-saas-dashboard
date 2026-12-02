@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Pulseboard tokens.
+  Brand: pine #0d6b58. Accent: marigold #f2b544 (small highlights only).
+  Chart colours are the validated dataviz reference steps; plan identity is
+  fixed: Starter = slot 1 blue, Growth = slot 2 orange, Scale = slot 3 aqua.
+*/
+:root {
+  color-scheme: light;
+  --page: #f4f5f2;
+  --surface: #fcfcfb;
+  --surface-sunk: #eef0ec;
+  --ink: #15201d;
+  --ink-2: #4b5551;
+  --ink-3: #6f7773;
+  --line: rgba(21, 32, 29, 0.11);
+  --line-strong: rgba(21, 32, 29, 0.2);
+  --brand: #0d6b58;
+  --brand-hover: #0a5a4a;
+  --brand-ink: #0b5e4d;
+  --brand-wash: #e3f0eb;
+  --accent: #f2b544;
+  --accent-ink: #3d2a00;
+  --rail: #11251f;
+  --rail-ink: #cfe0d9;
+  --rail-ink-2: #8fa9a0;
+  --rail-active: rgba(255, 255, 255, 0.08);
+  --rail-mark: #5fd3b3;
+
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --muted-mark: #a8aaa4;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --div-pos: #2a78d6;
+  --div-neg: #e34948;
+  --good: #006300;
+  --bad: #c22f2f;
+  --warn-bg: #fdf1d8;
+  --focus: #2a78d6;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #0f1211;
+  --surface: #1a1a19;
+  --surface-sunk: #222321;
+  --ink: #eef1ef;
+  --ink-2: #c3c2b7;
+  --ink-3: #9a9b94;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --brand: #17886f;
+  --brand-hover: #1c9b7f;
+  --brand-ink: #5fd3b3;
+  --brand-wash: #15302a;
+  --accent: #f2b544;
+  --accent-ink: #2b1e00;
+  --rail: #0b1714;
+  --rail-ink: #cfe0d9;
+  --rail-ink-2: #86a097;
+  --rail-active: rgba(255, 255, 255, 0.07);
+  --rail-mark: #5fd3b3;
+
+  --grid: #2c2c2a;
+  --axis: #383835;
+  --muted-mark: #6b6c66;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --div-pos: #3987e5;
+  --div-neg: #e66767;
+  --good: #0ca30c;
+  --bad: #e66767;
+  --warn-bg: #3a2e12;
+  --focus: #5fa6f0;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display-face);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunk: var(--surface-sunk);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-wash: var(--brand-wash);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-rail: var(--rail);
+  --color-rail-ink: var(--rail-ink);
+  --color-rail-ink-2: var(--rail-ink-2);
+  --color-rail-active: var(--rail-active);
+  --color-rail-mark: var(--rail-mark);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn-bg: var(--warn-bg);
+  --color-s1: var(--series-1);
+  --color-s2: var(--series-2);
+  --color-s3: var(--series-3);
+}
+
+html {
+  background: var(--page);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pb-draw {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pb-shimmer {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.pb-draw { stroke-dasharray: 48; animation: pb-draw 520ms 120ms ease-out both; }
+.pb-shimmer { animation: pb-shimmer 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Browser surfaces carry the palette too. */
+::selection { background: var(--brand-wash); color: var(--ink); }
+html { accent-color: var(--brand); caret-color: var(--brand-ink); }
+a { text-underline-offset: 3px; }

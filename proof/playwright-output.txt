@@ -1,0 +1,10 @@
+
+Running 4 tests using 1 worker
+
+  ok 1 [desktop] › tests\e2e\flow.spec.ts:21:1 › protected routes redirect to login when signed out (2.7s)
+[WebServer] <claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
+  ok 2 [desktop] › tests\e2e\flow.spec.ts:26:1 › full flow: login, overview, customers, detail, billing, upgrade, settings, logout (22.4s)
+  ok 3 [mobile] › tests\e2e\flow.spec.ts:21:1 › protected routes redirect to login when signed out (1.8s)
+  ok 4 [mobile] › tests\e2e\flow.spec.ts:26:1 › full flow: login, overview, customers, detail, billing, upgrade, settings, logout (23.6s)
+
+  4 passed (1.3m)
