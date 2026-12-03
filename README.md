@@ -1,5 +1,9 @@
 # Pulseboard
 
+**Live demo:** https://saas-dashboard-three-coral.vercel.app/login (demo mode, made-up data)
+
+![Pulseboard overview with MRR, churn and customer charts](proof/screenshots/desktop-02-overview-6m.png)
+
 **Type:** Archivo semi-condensed (page titles, wordmark) with IBM Plex Sans (UI, numbers, charts); scale 12 / 13 / 14 / 18 / 26 / 31 / 56 px.
 **Colour:** pine `#0d6b58` brand on a dark pine rail, marigold `#f2b544` accent for small highlights, warm-grey neutrals; chart colours are the validated dataviz palette (blue, orange, aqua; blue/red for gained/lost).
 **Spacing and radius:** 4 px grid; 12 px radius on panels, 8 px on controls, full round on pills and dots.
