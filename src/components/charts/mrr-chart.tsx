@@ -4,7 +4,6 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import type { NameType, ValueType } from "recharts/types/component/DefaultTooltipContent";
 import { formatMonth } from "@/lib/dates";
 import { formatUsd, formatUsdCompact } from "@/lib/format";
-import { useReducedMotion } from "./use-reduced-motion";
 
 export interface MrrPoint {
   month: string;
@@ -15,34 +14,46 @@ function MrrTooltip({ active, payload }: TooltipContentProps<ValueType, NameType
   if (!active || !payload?.length) return null;
   const point = payload[0].payload as MrrPoint;
   return (
-    <div className="rounded-lg border border-line bg-surface px-3 py-2 text-[13px] shadow-lg">
-      <p className="text-ink-3">{formatMonth(point.month)}</p>
-      <p className="flex items-center gap-2 font-semibold">
-        <span className="inline-block h-0.5 w-3 rounded bg-s1" aria-hidden="true" />
-        {formatUsd(point.mrr)} MRR
+    <div className="rounded-2xl border border-line bg-surface px-3.5 py-2.5 text-[13px] shadow-lg">
+      <p className="font-semibold text-ink-3">{formatMonth(point.month)}</p>
+      <p className="flex items-center gap-2 font-bold">
+        <span className="inline-block h-1 w-3 rounded-full" style={{ background: "var(--series-mrr)" }} aria-hidden="true" />
+        <span className="num">{formatUsd(point.mrr)}</span> MRR
       </p>
     </div>
   );
 }
 
+const TICK = { fill: "var(--ink-3)", fontSize: 12, fontWeight: 700 };
+const MONO_TICK = { ...TICK, fontWeight: 500, fontFamily: "var(--font-mono-face), monospace" };
+
 export function MrrChart({ data }: { data: MrrPoint[] }) {
-  const reduce = useReducedMotion();
   const last = data[data.length - 1];
   const peak = Math.max(...data.map((d) => d.mrr));
   const step = peak > 40000 ? 20000 : 10000;
   const top = Math.ceil(peak / step) * step;
   const ticks = Array.from({ length: top / step + 1 }, (_, i) => i * step);
   return (
-    <div className="h-[260px] w-full sm:h-[300px]" role="img" aria-label={`MRR by month, ending at ${formatUsd(last.mrr)} in ${formatMonth(last.month)}`}>
+    <div
+      className="h-[240px] w-full sm:h-[280px]"
+      role="img"
+      aria-label={`MRR by month, ending at ${formatUsd(last.mrr)} in ${formatMonth(last.month)}`}
+    >
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 16, right: 56, bottom: 0, left: 0 }}>
+        <AreaChart data={data} margin={{ top: 16, right: 60, bottom: 0, left: 0 }}>
+          <defs>
+            <linearGradient id="pb-mrr-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--series-mrr)" stopOpacity={0.28} />
+              <stop offset="100%" stopColor="var(--series-mrr)" stopOpacity={0.02} />
+            </linearGradient>
+          </defs>
           <CartesianGrid vertical={false} stroke="var(--grid)" strokeWidth={1} />
           <XAxis
             dataKey="month"
             tickFormatter={(m: string) => (m.endsWith("-01") || m === data[0].month ? formatMonth(m) : formatMonth(m, false))}
-            tick={{ fill: "var(--ink-3)", fontSize: 12 }}
+            tick={TICK}
             tickLine={false}
-            axisLine={{ stroke: "var(--axis)" }}
+            axisLine={{ stroke: "var(--axis)", strokeWidth: 2 }}
             interval="preserveStartEnd"
             minTickGap={18}
           />
@@ -50,29 +61,35 @@ export function MrrChart({ data }: { data: MrrPoint[] }) {
             domain={[0, top]}
             ticks={ticks}
             tickFormatter={(v: number) => formatUsdCompact(v)}
-            tick={{ fill: "var(--ink-3)", fontSize: 12 }}
+            tick={MONO_TICK}
             tickLine={false}
             axisLine={false}
-            width={52}
-            className="tnum"
+            width={56}
           />
-          <Tooltip content={MrrTooltip} cursor={{ stroke: "var(--axis)", strokeWidth: 1 }} />
+          <Tooltip content={MrrTooltip} cursor={{ stroke: "var(--axis)", strokeWidth: 2 }} />
           <Area
             type="monotone"
             dataKey="mrr"
-            stroke="var(--series-1)"
-            strokeWidth={2}
-            fill="var(--series-1)"
-            fillOpacity={0.1}
-            isAnimationActive={!reduce}
-            animationDuration={700}
-            activeDot={{ r: 5, fill: "var(--series-1)", stroke: "var(--surface)", strokeWidth: 2 }}
+            stroke="var(--series-mrr)"
+            strokeWidth={3.5}
+            strokeLinecap="round"
+            fill="url(#pb-mrr-fill)"
+            isAnimationActive={false}
+            activeDot={{ r: 6, fill: "var(--series-mrr)", stroke: "var(--surface)", strokeWidth: 3 }}
             dot={(props: { cx?: number; cy?: number; index?: number }) => {
               if (props.index !== data.length - 1 || props.cx == null || props.cy == null) return <g key={props.index} />;
               return (
                 <g key="end">
-                  <circle cx={props.cx} cy={props.cy} r={5} fill="var(--series-1)" stroke="var(--surface)" strokeWidth={2} />
-                  <text x={props.cx + 9} y={props.cy + 4} fontSize={12} fontWeight={600} fill="var(--ink)">
+                  <circle cx={props.cx} cy={props.cy} r={11} fill="var(--series-mrr)" opacity={0.2} />
+                  <circle cx={props.cx} cy={props.cy} r={6} fill="var(--series-mrr)" stroke="var(--surface)" strokeWidth={3} />
+                  <text
+                    x={props.cx + 14}
+                    y={props.cy + 4}
+                    fontSize={13}
+                    fontWeight={600}
+                    fill="var(--ink)"
+                    style={{ fontFamily: "var(--font-mono-face), monospace" }}
+                  >
                     {formatUsdCompact(last.mrr)}
                   </text>
                 </g>

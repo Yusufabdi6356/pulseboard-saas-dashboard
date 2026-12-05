@@ -3,20 +3,20 @@
 > next build
 
 ▲ Next.js 16.4.6 (Turbopack)
-✓ Running next.config.ts took 128ms
+✓ Running next.config.ts took 86ms
 
   Creating an optimized production build ...
-✓ Compiled successfully in 2.1s
+✓ Compiled successfully in 1430ms
   Running TypeScript ...
-  Finished TypeScript in 8.7s ...
+  Finished TypeScript in 5.7s ...
   Collecting page data using 7 workers ...
 <claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
   Generating static pages using 7 workers (0/10) ...
-  Generating static pages using 7 workers (2/10) 
 <claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
+  Generating static pages using 7 workers (2/10) 
   Generating static pages using 7 workers (4/10) 
   Generating static pages using 7 workers (7/10) 
-✓ Generating static pages using 7 workers (10/10) in 707ms
+✓ Generating static pages using 7 workers (10/10) in 274ms
   Finalizing page optimization ...
 
 Route (app)

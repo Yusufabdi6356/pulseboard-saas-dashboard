@@ -4,9 +4,9 @@
 
 ![Pulseboard overview with MRR, churn and customer charts](proof/screenshots/desktop-02-overview-6m.png)
 
-**Type:** Archivo semi-condensed (page titles, wordmark) with IBM Plex Sans (UI, numbers, charts); scale 12 / 13 / 14 / 18 / 26 / 31 / 56 px.
-**Colour:** pine `#0d6b58` brand on a dark pine rail, marigold `#f2b544` accent for small highlights, warm-grey neutrals; chart colours are the validated dataviz palette (blue, orange, aqua; blue/red for gained/lost).
-**Spacing and radius:** 4 px grid; 12 px radius on panels, 8 px on controls, full round on pills and dots.
+**Type:** Plus Jakarta Sans (headings, UI, chart labels) with JetBrains Mono for every figure; scale 12 / 13 / 14 / 16 / 18 / 26 / 34 / 40 / 52 px.
+**Colour:** a gradient band of deep indigo `#1a1446` lit by static violet, pink, amber and cyan blobs (with a 60% indigo scrim so white text stays at 5.6:1 or better) carries each page title and frosted-glass figures; white cards and violet `#5b45ff` pill buttons sit below it. Plans: Scale violet `#6a55ff`, Growth orange `#ff9f1c`, Starter cyan `#0fb5cc`. New customers in violet, lost customers in pink `#ff5fa2`. Dark mode swaps the page and cards to dark indigo; the band stays.
+**Spacing and radius:** 4 px grid; 24 px radius on cards and glass panels, full round on buttons, inputs and nav pills; every control is at least 44 px tall.
 
 Pulseboard is a subscription analytics dashboard for Fernway, a fictional company that sells online booking software to clinics, studios and salons. It answers the questions a founder or finance lead asks every week: what is MRR, how many customers do we have, how fast are they leaving, and who are they.
 
@@ -15,7 +15,7 @@ The company, its 500 customers and every name and email in the app are invented.
 ## Features
 
 - **Login** with a demo account. The credentials are printed on the login page and prefilled. Sessions are an HMAC-signed cookie (Web Crypto, no auth service). `src/proxy.ts` (Next.js 16's name for middleware) sends every route except `/login` to the login page when the cookie is missing, forged or expired; server components and server actions check the session again.
-- **Overview:** MRR, active customers, churn rate and ARPU with a 3 / 6 / 12 / 18 month selector, an MRR area chart, a gained-versus-lost column chart, and MRR by plan. Every chart has a "View as table" fallback.
+- **Overview:** a headline written from the data ("Revenue is up 47% since May"), MRR, active customers, churn rate and ARPU with a 3 / 6 / 12 / 18 month selector, an MRR area chart, a gained-versus-lost column chart, MRR by plan and the newest customers. Every chart has a "View as table" fallback.
 - **Customers:** search (name, company, email), filter by plan and status, sortable columns, 20 rows per page. State is kept in the URL. Clicking a row opens the customer page with key figures, plan history and an activity timeline (signup, invoices, upgrades, downgrades, failed and recovered payments, cancellation).
 - **Billing:** three plan cards. In demo mode "Upgrade" shows a simulated confirmation and stores the new plan in the session. With Stripe test keys set, it opens Stripe Checkout instead.
 - **Settings:** profile form with client and server validation (same rules in both), plus a dark-mode switch saved in a cookie so the server renders the right theme with no flash.
@@ -69,7 +69,9 @@ Each step is captured as `desktop-*` and `mobile-*`:
 
 01 login, 01b login error, 02 overview (6M), 02b mobile menu open (mobile only), 03 overview (12M), 04 customer search with plan filter, 04b empty search result, 05 customer detail and timeline, 06 billing, 07 simulated upgrade confirmation, 08 settings validation errors, 09 settings in dark mode, 10 overview in dark mode, 11 signed out.
 
-Command output is saved beside them: `proof/vitest-output.txt`, `proof/playwright-output.txt`, `proof/build-output.txt`, `proof/lint-output.txt`.
+Also `desktop-focus-band.png` and `desktop-focus-card.png` show the keyboard focus ring on the gradient band and on a white card.
+
+Command output is saved beside them: `proof/vitest-output.txt`, `proof/playwright-output.txt`, `proof/build-output.txt`, `proof/lint-output.txt`, and `proof/a11y-audit.txt` (axe-core WCAG 2.2 AA run on every page at both sizes in light and dark, plus the measured contrast of white text against the band pixels behind it).
 
 ## Not verified
 

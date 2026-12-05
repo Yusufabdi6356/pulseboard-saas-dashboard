@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Search, SearchX } from "lucide-react";
-import { PlanBadge, StatusBadge } from "@/components/plan-badge";
+import { PILL_SECONDARY } from "@/components/page-header";
+import { Avatar, PlanBadge, StatusBadge } from "@/components/plan-badge";
 import type { CustomerRow } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
 import { formatUsd } from "@/lib/format";
@@ -78,16 +79,20 @@ export function CustomersTable({ rows, initial }: { rows: CustomerRow[]; initial
       <th
         scope="col"
         aria-sort={active ? (state.dir === "asc" ? "ascending" : "descending") : "none"}
-        className={`px-4 py-2.5 font-medium ${align === "right" ? "text-right" : "text-left"} ${extra}`}
+        className={`px-4 py-1 font-bold ${align === "right" ? "text-right" : "text-left"} ${extra}`}
       >
         <button
           type="button"
           onClick={() => update({ sort: key, dir: nextDir })}
-          className={`inline-flex items-center gap-1 rounded hover:text-ink ${active ? "text-ink" : ""}`}
+          className={`inline-flex min-h-11 min-w-11 items-center gap-1 rounded-full hover:text-ink ${active ? "text-ink" : ""}`}
         >
           {label}
           {active ? (
-            state.dir === "asc" ? <ArrowUp className="size-3.5" aria-hidden="true" /> : <ArrowDown className="size-3.5" aria-hidden="true" />
+            state.dir === "asc" ? (
+              <ArrowUp className="size-3.5" aria-hidden="true" />
+            ) : (
+              <ArrowDown className="size-3.5" aria-hidden="true" />
+            )
           ) : null}
         </button>
       </th>
@@ -95,20 +100,20 @@ export function CustomersTable({ rows, initial }: { rows: CustomerRow[]; initial
   };
 
   const selectClass =
-    "h-10 rounded-lg border border-line-strong bg-surface px-3 pr-8 text-[14px] outline-none focus:border-brand focus-visible:outline-2";
+    "min-h-11 rounded-full border border-line-strong bg-surface px-4 pr-9 text-[14px] font-semibold text-ink outline-none focus:border-brand focus-visible:outline-2";
 
   return (
     <div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="pb-card flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:p-4">
         <label className="relative flex-1 sm:max-w-sm">
           <span className="sr-only">Search customers</span>
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-3" aria-hidden="true" />
+          <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-3" aria-hidden="true" />
           <input
             type="search"
             value={state.q}
             onChange={(e) => update({ q: e.target.value })}
             placeholder="Search name, company or email"
-            className="h-10 w-full rounded-lg border border-line-strong bg-surface pr-3 pl-9 outline-none focus:border-brand focus-visible:outline-2"
+            className="min-h-11 w-full rounded-full border border-line-strong bg-surface pr-4 pl-10 outline-none placeholder:text-ink-3 focus:border-brand focus-visible:outline-2"
           />
         </label>
         <div className="flex gap-3">
@@ -132,12 +137,12 @@ export function CustomersTable({ rows, initial }: { rows: CustomerRow[]; initial
             </select>
           </label>
         </div>
-        <p className="text-[13px] text-ink-3 sm:ml-auto" aria-live="polite">
+        <p className="px-1 text-[13px] font-semibold text-ink-3 sm:ml-auto sm:pr-2" aria-live="polite">
           {filtered.length} of {rows.length} customers
         </p>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-line bg-surface">
+      <div className="pb-card mt-3 overflow-hidden sm:mt-4">
         {visible.length === 0 ? (
           <div className="flex flex-col items-start gap-3 px-6 py-12 sm:items-center sm:text-center">
             <SearchX className="size-6 text-ink-3" aria-hidden="true" />
@@ -145,21 +150,17 @@ export function CustomersTable({ rows, initial }: { rows: CustomerRow[]; initial
               <p className="font-medium">No customers match these filters</p>
               <p className="text-ink-2">Try a shorter search, or clear the filters to see all {rows.length}.</p>
             </div>
-            <button
-              type="button"
-              onClick={() => update({ q: "", plan: "all", status: "all" })}
-              className="h-9 rounded-lg border border-line-strong px-3 font-medium hover:bg-sunk"
-            >
+            <button type="button" onClick={() => update({ q: "", plan: "all", status: "all" })} className={PILL_SECONDARY}>
               Clear filters
             </button>
           </div>
         ) : (
           <table className="w-full text-[14px]">
-            <thead className="border-b border-line bg-sunk/60 text-[13px] text-ink-2">
+            <thead className="border-b border-line text-[13px] text-ink-3">
               <tr>
                 {sortHeader("name", "Customer")}
                 {sortHeader("plan", "Plan", "left", "hidden sm:table-cell")}
-                <th scope="col" className="hidden px-4 py-2.5 text-left font-medium md:table-cell">
+                <th scope="col" className="hidden px-4 py-1 text-left font-bold md:table-cell">
                   Status
                 </th>
                 {sortHeader("signupDate", "Joined", "left", "hidden lg:table-cell")}
@@ -171,24 +172,29 @@ export function CustomersTable({ rows, initial }: { rows: CustomerRow[]; initial
                 <tr
                   key={r.id}
                   onClick={() => router.push(`/customers/${r.id}`)}
-                  className="cursor-pointer border-t border-line transition-colors first:border-t-0 hover:bg-sunk/70"
+                  className="cursor-pointer border-t border-line transition-colors first:border-t-0 hover:bg-sunk"
                 >
                   <td className="max-w-0 px-4 py-3">
-                    <Link
-                      href={`/customers/${r.id}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="block truncate font-medium hover:underline"
-                    >
-                      {r.name}
-                    </Link>
-                    <span className="block truncate text-[13px] text-ink-3">
-                      {r.company}
-                      <span className="sm:hidden">
-                        {" "}
-                        / {CUSTOMER_PLANS[r.plan].name}
-                        {r.status === "churned" ? ", churned" : ""}
-                      </span>
-                    </span>
+                    <div className="flex items-center gap-3">
+                      <Avatar text={r.company} plan={r.plan} className="hidden size-9 sm:grid" />
+                      <div className="min-w-0">
+                        <Link
+                          href={`/customers/${r.id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="block truncate py-0.5 font-bold hover:underline"
+                        >
+                          {r.name}
+                        </Link>
+                        <span className="block truncate text-[13px] text-ink-3">
+                          {r.company}
+                          <span className="sm:hidden">
+                            {" "}
+                            / {CUSTOMER_PLANS[r.plan].name}
+                            {r.status === "churned" ? ", churned" : ""}
+                          </span>
+                        </span>
+                      </div>
+                    </div>
                   </td>
                   <td className="hidden px-4 py-3 sm:table-cell">
                     <PlanBadge plan={r.plan} />
@@ -196,8 +202,10 @@ export function CustomersTable({ rows, initial }: { rows: CustomerRow[]; initial
                   <td className="hidden px-4 py-3 md:table-cell">
                     <StatusBadge status={r.status} />
                   </td>
-                  <td className="tnum hidden px-4 py-3 text-ink-2 lg:table-cell">{formatDate(r.signupDate)}</td>
-                  <td className="tnum px-4 py-3 text-right font-medium">{r.mrr ? formatUsd(r.mrr) : <span className="text-ink-3">$0</span>}</td>
+                  <td className="hidden px-4 py-3 text-ink-2 lg:table-cell">{formatDate(r.signupDate)}</td>
+                  <td className="num px-4 py-3 text-right font-semibold">
+                    {r.mrr ? formatUsd(r.mrr) : <span className="text-ink-3">$0</span>}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -207,25 +215,15 @@ export function CustomersTable({ rows, initial }: { rows: CustomerRow[]; initial
 
       {filtered.length > 0 && (
         <nav aria-label="Pagination" className="mt-4 flex items-center justify-between gap-3 text-[13px]">
-          <p className="text-ink-3">
+          <p className="font-semibold text-ink-3">
             Page {page} of {pages}
           </p>
           <div className="flex gap-2">
-            <button
-              type="button"
-              disabled={page <= 1}
-              onClick={() => update({ page: page - 1 })}
-              className="inline-flex h-9 items-center gap-1 rounded-lg border border-line-strong bg-surface px-3 font-medium hover:bg-sunk disabled:opacity-40"
-            >
+            <button type="button" disabled={page <= 1} onClick={() => update({ page: page - 1 })} className={`${PILL_SECONDARY} px-4`}>
               <ChevronLeft className="size-4" aria-hidden="true" />
               Previous
             </button>
-            <button
-              type="button"
-              disabled={page >= pages}
-              onClick={() => update({ page: page + 1 })}
-              className="inline-flex h-9 items-center gap-1 rounded-lg border border-line-strong bg-surface px-3 font-medium hover:bg-sunk disabled:opacity-40"
-            >
+            <button type="button" disabled={page >= pages} onClick={() => update({ page: page + 1 })} className={`${PILL_SECONDARY} px-4`}>
               Next
               <ChevronRight className="size-4" aria-hidden="true" />
             </button>

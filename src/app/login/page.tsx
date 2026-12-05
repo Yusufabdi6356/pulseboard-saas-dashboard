@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Wordmark } from "@/components/logo";
+import { CONTAINER } from "@/components/page-header";
 import { getSeries } from "@/lib/data";
 import { BUSINESS, DEMO_ACCOUNT } from "@/lib/demo-account";
 import { formatMonth } from "@/lib/dates";
@@ -22,58 +23,67 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const path = points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
 
   return (
-    <main className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-      <section className="flex flex-col px-4 py-8 sm:px-10 lg:px-16">
-        <Wordmark tone="page" />
-        <div className="my-auto w-full max-w-sm py-10">
-          <h1 className="font-display text-[31px] leading-tight font-bold tracking-tight" style={{ fontStretch: "85%" }}>
-            Sign in
-          </h1>
-          <p className="mt-2 text-ink-2">
-            Revenue analytics for {BUSINESS.name}, {BUSINESS.description}. The company and every customer are fictional.
-          </p>
+    <main className="min-h-dvh bg-page">
+      <section className="pb-band">
+        <div className={`${CONTAINER} flex min-h-[76px] items-center py-4 sm:min-h-[84px] sm:py-5`}>
+          <Wordmark />
+        </div>
+        <div className={`${CONTAINER} grid gap-7 pt-4 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:gap-16 lg:pt-12`}>
+          <div className="lg:pb-16">
+            <p className="text-[13px] font-semibold sm:text-[14px]">{BUSINESS.name} revenue analytics</p>
+            <h1 className="mt-2 text-[28px] leading-[1.1] font-extrabold tracking-[-0.02em] sm:text-[40px] sm:tracking-[-0.03em]">
+              Sign in to Pulseboard
+            </h1>
+            <p className="mt-2 max-w-[52ch]">
+              Revenue analytics for {BUSINESS.name}, {BUSINESS.description}. The company and every customer are fictional.
+            </p>
 
-          <div className="mt-6 rounded-lg border border-line bg-surface p-4">
-            <p className="font-medium">Demo account</p>
-            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[13px]">
-              <dt className="text-ink-3">Email</dt>
-              <dd className="font-medium select-all">{DEMO_ACCOUNT.email}</dd>
-              <dt className="text-ink-3">Password</dt>
-              <dd className="font-medium select-all">{DEMO_ACCOUNT.password}</dd>
-            </dl>
-            <p className="mt-2 text-[13px] text-ink-3">The form is already filled in with these.</p>
+            <div className="pb-glass mt-8 hidden max-w-xl rounded-[24px] p-6 lg:block">
+              <p className="text-[14px] font-semibold">
+                {BUSINESS.name} MRR, {formatMonth(series[0].month)} to {formatMonth(latest.month)}
+              </p>
+              <p className="num mt-2.5 text-[52px] leading-none font-semibold tracking-[-0.04em]">{formatUsd(latest.mrr)}</p>
+              <p className="mt-3 text-[13px] font-semibold">{latest.active} paying customers on Starter, Growth and Scale plans.</p>
+              <svg viewBox="-8 -8 416 176" className="mt-6 w-full" aria-hidden="true">
+                <path d={`${path} L400,160 L0,160 Z`} fill="#ffffff" opacity="0.12" />
+                <path d={path} fill="none" stroke="#ffffff" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+                <circle cx={points[points.length - 1][0]} cy={points[points.length - 1][1]} r="12" fill="#ffffff" opacity="0.3" />
+                <circle cx={points[points.length - 1][0]} cy={points[points.length - 1][1]} r="6" fill="#ffffff" />
+              </svg>
+            </div>
           </div>
 
-          {signedOut && (
-            <p role="status" className="mt-4 rounded-md bg-brand-wash px-3 py-2 text-[13px] text-brand-ink">
-              You signed out. The session cookie was removed.
-            </p>
-          )}
+          <div className="pb-card relative z-10 -mb-24 p-5 text-ink sm:p-8 lg:-mb-16">
+            <h2 className="text-[18px] font-extrabold">Demo account</h2>
+            <div className="mt-3 rounded-2xl bg-sunk p-4">
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[13px]">
+                <dt className="text-ink-3">Email</dt>
+                <dd className="font-semibold break-all select-all">{DEMO_ACCOUNT.email}</dd>
+                <dt className="text-ink-3">Password</dt>
+                <dd className="num font-semibold select-all">{DEMO_ACCOUNT.password}</dd>
+              </dl>
+              <p className="mt-2 text-[13px] text-ink-3">The form is already filled in with these.</p>
+            </div>
 
-          <LoginForm next={next} email={DEMO_ACCOUNT.email} password={DEMO_ACCOUNT.password} />
+            {signedOut && (
+              <p role="status" className="mt-4 rounded-2xl bg-brand-wash px-4 py-2.5 text-[13px] font-semibold text-brand-ink">
+                You signed out. The session cookie was removed.
+              </p>
+            )}
 
-          {isUsingFallbackSecret() && process.env.NODE_ENV === "production" && (
-            <p className="mt-6 text-[12px] text-ink-3">
-              SESSION_SECRET is not set, so sessions are signed with the built-in demo secret. Set it before real use.
-            </p>
-          )}
+            <LoginForm next={next} email={DEMO_ACCOUNT.email} password={DEMO_ACCOUNT.password} />
+
+            {isUsingFallbackSecret() && process.env.NODE_ENV === "production" && (
+              <p className="mt-6 text-[12px] text-ink-3">
+                SESSION_SECRET is not set, so sessions are signed with the built-in demo secret. Set it before real use.
+              </p>
+            )}
+          </div>
         </div>
       </section>
-
-      <aside className="relative hidden overflow-hidden bg-rail text-rail-ink lg:flex lg:flex-col lg:justify-end lg:p-14">
-        <div className="max-w-md">
-          <p className="text-rail-ink-2">{BUSINESS.name} MRR, {formatMonth(series[0].month)} to {formatMonth(latest.month)}</p>
-          <p className="mt-1 text-[56px] leading-none font-semibold text-white">{formatUsd(latest.mrr)}</p>
-          <p className="mt-3 text-rail-ink-2">
-            {latest.active} paying customers on Starter, Growth and Scale plans.
-          </p>
-        </div>
-        <svg viewBox="-8 0 416 160" className="mt-10 w-full" aria-hidden="true">
-          <path d={`${path} L400,160 L0,160 Z`} fill="var(--rail-mark)" opacity="0.08" />
-          <path d={path} fill="none" stroke="var(--rail-mark)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-          <circle cx={points[points.length - 1][0]} cy={points[points.length - 1][1]} r="5" fill="var(--rail-mark)" stroke="var(--rail)" strokeWidth="2" />
-        </svg>
-      </aside>
+      <p className={`${CONTAINER} pt-32 pb-10 text-[13px] text-ink-3 lg:pt-24`}>
+        {BUSINESS.name} is a fictional booking-software company. All data is sample data.
+      </p>
     </main>
   );
 }

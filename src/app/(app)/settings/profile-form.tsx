@@ -3,10 +3,11 @@
 import { useActionState, useState } from "react";
 import { CircleCheck, LoaderCircle } from "lucide-react";
 import { saveProfile, type ProfileState } from "@/app/actions";
+import { PILL_PRIMARY } from "@/components/page-header";
 import { TIMEZONES, validateProfile, type ProfileErrors, type ProfileInput } from "@/lib/profile";
 
 const FIELD =
-  "mt-1.5 h-10 w-full rounded-lg border bg-surface px-3 outline-none focus:border-brand focus-visible:outline-2 aria-[invalid=true]:border-bad";
+  "mt-1.5 min-h-11 w-full rounded-full border bg-surface px-4 outline-none focus:border-brand focus-visible:outline-2 aria-[invalid=true]:border-bad";
 
 export function ProfileForm({ initial }: { initial: ProfileInput }) {
   const [state, action, pending] = useActionState<ProfileState, FormData>(saveProfile, { status: "idle", errors: {} });
@@ -47,7 +48,7 @@ export function ProfileForm({ initial }: { initial: ProfileInput }) {
 
   const errorText = (key: keyof ProfileInput) =>
     errors[key] ? (
-      <p id={`profile-${key}-error`} className="mt-1.5 text-[13px] text-bad">
+      <p id={`profile-${key}-error`} className="mt-1.5 pl-4 text-[13px] font-semibold text-bad">
         {errors[key]}
       </p>
     ) : null;
@@ -55,28 +56,28 @@ export function ProfileForm({ initial }: { initial: ProfileInput }) {
   return (
     <form action={action} onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
       <div>
-        <label htmlFor="profile-name" className="font-medium">
+        <label htmlFor="profile-name" className="font-bold">
           Full name
         </label>
         <input type="text" autoComplete="name" {...fieldProps("name")} />
         {errorText("name")}
       </div>
       <div>
-        <label htmlFor="profile-email" className="font-medium">
+        <label htmlFor="profile-email" className="font-bold">
           Work email
         </label>
         <input type="email" autoComplete="email" {...fieldProps("email")} />
         {errorText("email")}
       </div>
       <div>
-        <label htmlFor="profile-title" className="font-medium">
+        <label htmlFor="profile-title" className="font-bold">
           Job title <span className="font-normal text-ink-3">(optional)</span>
         </label>
         <input type="text" autoComplete="organization-title" {...fieldProps("title")} />
         {errorText("title")}
       </div>
       <div>
-        <label htmlFor="profile-timezone" className="font-medium">
+        <label htmlFor="profile-timezone" className="font-bold">
           Time zone
         </label>
         <select {...fieldProps("timezone")}>
@@ -89,17 +90,13 @@ export function ProfileForm({ initial }: { initial: ProfileInput }) {
         {errorText("timezone")}
       </div>
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-        <button
-          type="submit"
-          disabled={pending}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 font-medium text-white transition-colors hover:bg-brand-hover active:translate-y-px disabled:opacity-70"
-        >
+        <button type="submit" disabled={pending} className={PILL_PRIMARY}>
           {pending && <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />}
           {pending ? "Saving" : "Save profile"}
         </button>
         <p role="status" className="text-[13px]">
           {state.status === "saved" && !touched && !pending && (
-            <span className="inline-flex items-center gap-1.5 text-good">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-good">
               <CircleCheck className="size-4" aria-hidden="true" />
               Profile saved
             </span>

@@ -102,9 +102,9 @@ test("full flow: login, overview, customers, detail, billing, upgrade, settings,
   await expect(page.locator("html")).toHaveClass(/dark/);
   await shot(page, info, "10-overview-dark");
 
-  // Log out (from the rail on desktop, from the drawer on mobile)
+  // Log out (from the header account area on desktop, from the drawer on mobile)
   if (mobile) await page.getByRole("button", { name: "Open menu" }).click();
-  const scope = mobile ? page.getByRole("dialog", { name: "Menu" }) : page.locator("aside").first();
+  const scope = mobile ? page.getByRole("dialog", { name: "Menu" }) : page.getByTestId("account");
   await expect(scope.getByText("Robin A. Achterberg")).toBeVisible();
   await scope.getByRole("button", { name: "Log out" }).click();
   await expect(page).toHaveURL(/\/login\?signedOut=1/);

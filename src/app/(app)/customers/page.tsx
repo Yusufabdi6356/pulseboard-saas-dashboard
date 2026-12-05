@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/page-header";
+import { PageBand, PageBody } from "@/components/page-header";
 import { getCustomerRows } from "@/lib/data";
 import { CustomersTable, type SortKey, type TableState } from "./customers-table";
 
@@ -20,8 +20,10 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   const rows = getCustomerRows();
   return (
     <div>
-      <PageHeader title="Customers" description="Every Fernway account, current and churned. Select a row to see its history." />
-      <CustomersTable rows={rows} initial={initial} />
+      <PageBand title="Customers" description="Every Fernway account, current and churned. Select a row to see its history." />
+      <PageBody>
+        <CustomersTable rows={rows} initial={initial} />
+      </PageBody>
     </div>
   );
 }

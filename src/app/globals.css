@@ -4,85 +4,96 @@
 
 /*
   Pulseboard tokens.
-  Brand: pine #0d6b58. Accent: marigold #f2b544 (small highlights only).
-  Chart colours are the validated dataviz reference steps; plan identity is
-  fixed: Starter = slot 1 blue, Growth = slot 2 orange, Scale = slot 3 aqua.
+  A vivid gradient band (deep indigo with violet, pink, amber and cyan light)
+  carries the page title and frosted-glass figures; white 24px cards overlap
+  it from below. Plan identity is fixed: Scale = violet, Growth = orange,
+  Starter = cyan. New customers = violet, lost customers = pink.
 */
 :root {
   color-scheme: light;
-  --page: #f4f5f2;
-  --surface: #fcfcfb;
-  --surface-sunk: #eef0ec;
-  --ink: #15201d;
-  --ink-2: #4b5551;
-  --ink-3: #6f7773;
-  --line: rgba(21, 32, 29, 0.11);
-  --line-strong: rgba(21, 32, 29, 0.2);
-  --brand: #0d6b58;
-  --brand-hover: #0a5a4a;
-  --brand-ink: #0b5e4d;
-  --brand-wash: #e3f0eb;
-  --accent: #f2b544;
+  --page: #f6f7fb;
+  --surface: #ffffff;
+  --surface-sunk: #f1f2f8;
+  --ink: #141a33;
+  --ink-2: #474e6d;
+  --ink-3: #5d6483;
+  --line: #e9ebf3;
+  --line-strong: #8d93ad;
+  --brand: #5b45ff;
+  --brand-hover: #4b3fe0;
+  --brand-ink: #4b3fe0;
+  --brand-wash: #ece8ff;
+  --accent: #ffb547;
   --accent-ink: #3d2a00;
-  --rail: #11251f;
-  --rail-ink: #cfe0d9;
-  --rail-ink-2: #8fa9a0;
-  --rail-active: rgba(255, 255, 255, 0.08);
-  --rail-mark: #5fd3b3;
+  --good: #0f7a4c;
+  --good-wash: #e2f8ee;
+  --bad: #b0124f;
+  --bad-wash: #ffe9f1;
+  --warn-bg: #fff3e3;
+  --focus: #5b45ff;
 
-  --grid: #e1e0d9;
-  --axis: #c3c2b7;
-  --muted-mark: #a8aaa4;
-  --series-1: #2a78d6;
-  --series-2: #eb6834;
-  --series-3: #1baf7a;
-  --div-pos: #2a78d6;
-  --div-neg: #e34948;
-  --good: #006300;
-  --bad: #c22f2f;
-  --warn-bg: #fdf1d8;
-  --focus: #2a78d6;
+  --grid: #e6e8f0;
+  --axis: #c9cde0;
+  --series-mrr: #6a55ff;
+  --series-new: #6a55ff;
+  --series-lost: #ff5fa2;
+  --plan-scale: #6a55ff;
+  --plan-growth: #ff9f1c;
+  --plan-starter: #0fb5cc;
+  --plan-scale-wash: #f1effe;
+  --plan-growth-wash: #fff3e3;
+  --plan-starter-wash: #e3f9fc;
+  --plan-scale-ink: #4b3fe0;
+  --plan-growth-ink: #8f4a00;
+  --plan-starter-ink: #0b6673;
+
+  --card-shadow: 0 12px 40px -18px rgba(40, 30, 110, 0.35);
+  --drawer: #1a1446;
 }
 
 .dark {
   color-scheme: dark;
-  --page: #0f1211;
-  --surface: #1a1a19;
-  --surface-sunk: #222321;
-  --ink: #eef1ef;
-  --ink-2: #c3c2b7;
-  --ink-3: #9a9b94;
+  --page: #0e0b24;
+  --surface: #19153d;
+  --surface-sunk: #241f4f;
+  --ink: #eef0ff;
+  --ink-2: #c6c9e3;
+  --ink-3: #a6aacb;
   --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.2);
-  --brand: #17886f;
-  --brand-hover: #1c9b7f;
-  --brand-ink: #5fd3b3;
-  --brand-wash: #15302a;
-  --accent: #f2b544;
+  --line-strong: #8086ab;
+  --brand: #5b45ff;
+  --brand-hover: #6a55ff;
+  --brand-ink: #b9afff;
+  --brand-wash: #2c2468;
+  --accent: #ffb547;
   --accent-ink: #2b1e00;
-  --rail: #0b1714;
-  --rail-ink: #cfe0d9;
-  --rail-ink-2: #86a097;
-  --rail-active: rgba(255, 255, 255, 0.07);
-  --rail-mark: #5fd3b3;
+  --good: #5fd39a;
+  --good-wash: #173a33;
+  --bad: #ff8ab4;
+  --bad-wash: #3d1a35;
+  --warn-bg: #3a2a16;
+  --focus: #b9afff;
 
-  --grid: #2c2c2a;
-  --axis: #383835;
-  --muted-mark: #6b6c66;
-  --series-1: #3987e5;
-  --series-2: #d95926;
-  --series-3: #199e70;
-  --div-pos: #3987e5;
-  --div-neg: #e66767;
-  --good: #0ca30c;
-  --bad: #e66767;
-  --warn-bg: #3a2e12;
-  --focus: #5fa6f0;
+  --grid: #2b2657;
+  --axis: #3d3775;
+  --series-mrr: #8c7bff;
+  --series-new: #7c66ff;
+  --series-lost: #ff5fa2;
+  --plan-scale-wash: #2c2468;
+  --plan-growth-wash: #3a2a16;
+  --plan-starter-wash: #10333d;
+  --plan-scale-ink: #c3b9ff;
+  --plan-growth-ink: #ffc477;
+  --plan-starter-ink: #7fe3f1;
+
+  --card-shadow: 0 16px 44px -20px rgba(0, 0, 0, 0.7);
+  --drawer: #120e33;
 }
 
 @theme inline {
   --font-sans: var(--font-body);
-  --font-display: var(--font-display-face);
+  --font-display: var(--font-body);
+  --font-mono: var(--font-mono-face);
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-sunk: var(--surface-sunk);
@@ -97,17 +108,12 @@
   --color-brand-wash: var(--brand-wash);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
-  --color-rail: var(--rail);
-  --color-rail-ink: var(--rail-ink);
-  --color-rail-ink-2: var(--rail-ink-2);
-  --color-rail-active: var(--rail-active);
-  --color-rail-mark: var(--rail-mark);
   --color-good: var(--good);
+  --color-good-wash: var(--good-wash);
   --color-bad: var(--bad);
+  --color-bad-wash: var(--bad-wash);
   --color-warn-bg: var(--warn-bg);
-  --color-s1: var(--series-1);
-  --color-s2: var(--series-2);
-  --color-s3: var(--series-3);
+  --color-drawer: var(--drawer);
 }
 
 html {
@@ -125,26 +131,88 @@ body {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 .tnum {
   font-variant-numeric: tabular-nums;
 }
 
+@layer components {
+  /* Numbers: JetBrains Mono. */
+  .num {
+    font-family: var(--font-mono-face), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /*
+  The gradient band. The blobs are static. A 60% indigo scrim sits over them
+  so white text keeps at least 4.5:1 even on the lightest blob (amber), also
+  inside a glass card (worst case measured at 5.0:1).
+*/
+  .pb-band {
+    --focus: #ffffff;
+    position: relative;
+    color: #ffffff;
+    background-color: #1a1446;
+    background-image:
+      linear-gradient(rgba(20, 14, 56, 0.6), rgba(20, 14, 56, 0.6)), radial-gradient(circle at 12% 20%, #7c5cff 0, transparent 38%),
+      radial-gradient(circle at 48% 0%, #ff5fa2 0, transparent 34%), radial-gradient(circle at 85% 18%, #ffb547 0, transparent 32%),
+      radial-gradient(circle at 70% 95%, #22d3ee 0, transparent 36%);
+  }
+  @media (max-width: 767px) {
+    .pb-band {
+      background-image:
+        linear-gradient(rgba(20, 14, 56, 0.6), rgba(20, 14, 56, 0.6)), radial-gradient(circle at 10% 15%, #7c5cff 0, transparent 45%),
+        radial-gradient(circle at 70% 0%, #ff5fa2 0, transparent 40%), radial-gradient(circle at 100% 60%, #ffb547 0, transparent 40%),
+        radial-gradient(circle at 30% 100%, #22d3ee 0, transparent 45%);
+    }
+  }
+
+  .pb-glass {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .pb-card {
+    background: var(--surface);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+  }
+  .dark .pb-card {
+    border: 1px solid var(--line);
+  }
+}
+
 @keyframes pb-draw {
-  from { stroke-dashoffset: 48; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 @keyframes pb-shimmer {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
 }
-.pb-draw { stroke-dasharray: 48; animation: pb-draw 520ms 120ms ease-out both; }
-.pb-shimmer { animation: pb-shimmer 1.4s ease-in-out infinite; }
+.pb-draw {
+  stroke-dasharray: 48;
+  animation: pb-draw 520ms 120ms ease-out both;
+}
+.pb-shimmer {
+  animation: pb-shimmer 1.4s ease-in-out infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -152,6 +220,14 @@ body {
 }
 
 /* Browser surfaces carry the palette too. */
-::selection { background: var(--brand-wash); color: var(--ink); }
-html { accent-color: var(--brand); caret-color: var(--brand-ink); }
-a { text-underline-offset: 3px; }
+::selection {
+  background: var(--brand-wash);
+  color: var(--ink);
+}
+html {
+  accent-color: var(--brand);
+  caret-color: var(--brand-ink);
+}
+a {
+  text-underline-offset: 3px;
+}

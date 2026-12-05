@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { PageHeader, Panel } from "@/components/page-header";
+import { CardTitle, PageBand, PageBody, Panel } from "@/components/page-header";
 import { requireSession } from "@/lib/auth";
 import { THEME_COOKIE } from "@/lib/theme";
 import { ProfileForm } from "./profile-form";
@@ -12,17 +12,24 @@ export default async function SettingsPage() {
   const session = await requireSession();
   const theme = (await cookies()).get(THEME_COOKIE)?.value === "dark" ? "dark" : "light";
   return (
-    <div className="max-w-3xl">
-      <PageHeader title="Settings" description="Your profile and how Pulseboard looks for you." />
-      <Panel className="p-5 sm:p-6">
-        <h2 className="font-semibold">Profile</h2>
-        <p className="mb-5 text-[13px] text-ink-3">Shown in the sidebar and on digests you send to your team.</p>
-        <ProfileForm initial={{ name: session.name, email: session.email, title: session.title, timezone: session.timezone }} />
-      </Panel>
-      <Panel className="mt-6 p-5 sm:p-6">
-        <h2 className="mb-4 font-semibold">Appearance</h2>
-        <ThemeSwitch initial={theme} />
-      </Panel>
+    <div>
+      <PageBand title="Settings" description="Your profile and how Pulseboard looks for you." />
+      <PageBody>
+        <div className="max-w-3xl">
+          <Panel className="p-[18px] sm:p-7">
+            <CardTitle sub="Shown in the header and on digests you send to your team.">Profile</CardTitle>
+            <div className="mt-5">
+              <ProfileForm initial={{ name: session.name, email: session.email, title: session.title, timezone: session.timezone }} />
+            </div>
+          </Panel>
+          <Panel className="mt-3 p-[18px] sm:p-7 md:mt-4">
+            <div className="mb-4">
+              <CardTitle>Appearance</CardTitle>
+            </div>
+            <ThemeSwitch initial={theme} />
+          </Panel>
+        </div>
+      </PageBody>
     </div>
   );
 }

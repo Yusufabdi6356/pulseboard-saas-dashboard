@@ -1,12 +1,12 @@
-export function LogoMark({ className = "size-7" }: { className?: string }) {
+export function LogoMark({ className = "size-8" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 28 28" className={className} aria-hidden="true">
-      <rect width="28" height="28" rx="7" fill="var(--rail-mark)" />
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+      <rect width="32" height="32" rx="10" fill="#ffffff" />
       <path
-        d="M4 16h5l2.5-6 4 11 3-8 1.5 3H24"
+        d="M7 17h4.5l2.5-7 4.5 13 2.5-6H25"
         fill="none"
-        stroke="#0b1d18"
-        strokeWidth="2.2"
+        stroke="#5b45ff"
+        strokeWidth="2.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -14,16 +14,12 @@ export function LogoMark({ className = "size-7" }: { className?: string }) {
   );
 }
 
-export function Wordmark({ tone = "rail" }: { tone?: "rail" | "page" }) {
+/** The wordmark always sits on the gradient band or the indigo drawer, so it is white. */
+export function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark />
-      <span
-        className={`font-display text-[19px] font-bold tracking-tight ${tone === "rail" ? "text-white" : "text-ink"}`}
-        style={{ fontStretch: "80%" }}
-      >
-        Pulseboard
-      </span>
+      <span className="text-[19px] font-extrabold tracking-[-0.02em] text-white">Pulseboard</span>
     </span>
   );
 }

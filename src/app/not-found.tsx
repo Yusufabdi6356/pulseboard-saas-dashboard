@@ -1,15 +1,25 @@
 import Link from "next/link";
+import { Wordmark } from "@/components/logo";
+import { CONTAINER, PILL_PRIMARY } from "@/components/page-header";
 
 export default function NotFound() {
   return (
-    <main className="mx-auto max-w-md px-4 py-24">
-      <h1 className="font-display text-[31px] font-bold" style={{ fontStretch: "85%" }}>
-        Page not found
-      </h1>
-      <p className="mt-2 text-ink-2">That customer or page does not exist in the Fernway demo data.</p>
-      <Link href="/customers" className="mt-6 inline-flex h-10 items-center rounded-lg bg-brand px-4 font-medium text-white hover:bg-brand-hover">
-        Back to customers
-      </Link>
+    <main className="min-h-dvh bg-page">
+      <section className="pb-band pt-6 pb-24">
+        <div className={CONTAINER}>
+          <Wordmark />
+          <h1 className="mt-12 text-[28px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[40px]">Page not found</h1>
+          <p className="mt-2 max-w-[60ch]">That customer or page does not exist in the Fernway demo data.</p>
+        </div>
+      </section>
+      <div className={`${CONTAINER} relative -mt-14`}>
+        <div className="pb-card max-w-md p-6">
+          <p className="text-ink-2">Customers are listed on the Customers page, with search and filters.</p>
+          <Link href="/customers" className={`${PILL_PRIMARY} mt-5`}>
+            Back to customers
+          </Link>
+        </div>
+      </div>
     </main>
   );
 }

@@ -1,0 +1,139 @@
+Accessibility audit, 2026-12-03T10:03Z. Production build (npm run start), installed Microsoft Edge via playwright-core.
+Per page: axe-core WCAG 2.0/2.1/2.2 A+AA violations; the three lowest contrasts of white text against the band pixels behind its glyphs (text hidden, full-page screenshot, lightest pixel in each glyph box); interactive elements under 44 px.
+Result: 32 of 32 page checks have no axe violations. Lowest measured white-on-band contrast: 5.64:1.
+Notes: 'Skip to content' is visually hidden until focused, then it is 44 px tall. The dark-mode switch is drawn 56x32 with a 68x44 hit area (a ::before pseudo-element). On /customers the name links are 25 px tall, but the whole table row (about 64 px) is clickable and opens the same page; the link is kept small so keyboard and screen-reader users have one link per row.
+
+[desktop/light] /login
+  axe violations: none (contrast incomplete nodes: 7)
+  band white-text worst: Fernway MRR, Jun 2025 to=8.41, $33,539=8.58, 361 paying customers on =9.23
+  under-44px targets: none
+[desktop/light] /overview
+  axe violations: none (contrast incomplete nodes: 54)
+  band white-text worst: 12M=5.64, 18M=5.89, 3M=6.08
+  under-44px targets: Skip to content 32x16
+[desktop/light] /overview?period=18m
+  axe violations: none (contrast incomplete nodes: 67)
+  band white-text worst: 12M=5.64, 6M=5.76, 3M=6.08
+  under-44px targets: Skip to content 32x16
+[desktop/light] /customers
+  axe violations: none (contrast incomplete nodes: 10)
+  band white-text worst: Customers=11.59, Every Fernway account, c=12.33
+  under-44px targets: Skip to content 32x16; Rina Ferreira 84x25; Noor Moreau 88x25; Tariq Castell 83x25; Lena Trinh 106x25; Malik Xu 81x25; Amara Jaramillo 107x25; Yara Sorensen 105x25; Ada Jovanovic 117x25; Thea Petrova 115x25; Bodhi Ferreira 95x25; Aiko Okafor 101x25; Aiko Trinh 95x25; Vera Jaramillo 117x25; Malik Navarro 92x25; Rafael Navarro 110x25; Tariq Ferreira 111x25; Luca Zielinski 102x25; Clara Jovanovic 106x25; Luca Quiroga 111x25; Thea Castell 122x25
+[desktop/light] /customers/cus_0498
+  axe violations: none (contrast incomplete nodes: 20)
+  band white-text worst: 1 month=6.15, Scale=6.17, Tenure=6.32
+  under-44px targets: Skip to content 32x16
+[desktop/light] /billing
+  axe violations: none (contrast incomplete nodes: 12)
+  band white-text worst: Upgrading shows a simula=7.56, Demo checkout=8.41, Billing=11.21
+  under-44px targets: Skip to content 32x16
+[desktop/light] /billing/success?mode=demo&plan=team
+  axe violations: none (contrast incomplete nodes: 10)
+  band white-text worst: You're on Team (simulate=12.22, This was a demo checkout=13.02
+  under-44px targets: Skip to content 32x16
+[desktop/light] /settings
+  axe violations: none (contrast incomplete nodes: 10)
+  band white-text worst: Settings=11.59, Your profile and how Pul=12.33
+  under-44px targets: Skip to content 32x16; BUTTON 56x32
+[desktop/dark] /login
+  axe violations: none (contrast incomplete nodes: 7)
+  band white-text worst: Fernway MRR, Jun 2025 to=8.41, $33,539=8.58, 361 paying customers on =9.23
+  under-44px targets: none
+[desktop/dark] /overview
+  axe violations: none (contrast incomplete nodes: 54)
+  band white-text worst: 12M=5.64, 18M=5.89, 3M=6.08
+  under-44px targets: Skip to content 32x16
+[desktop/dark] /overview?period=18m
+  axe violations: none (contrast incomplete nodes: 67)
+  band white-text worst: 12M=5.64, 6M=5.76, 3M=6.08
+  under-44px targets: Skip to content 32x16
+[desktop/dark] /customers
+  axe violations: none (contrast incomplete nodes: 10)
+  band white-text worst: Customers=11.59, Every Fernway account, c=12.33
+  under-44px targets: Skip to content 32x16; Rina Ferreira 84x25; Noor Moreau 88x25; Tariq Castell 83x25; Lena Trinh 106x25; Malik Xu 81x25; Amara Jaramillo 107x25; Yara Sorensen 105x25; Ada Jovanovic 117x25; Thea Petrova 115x25; Bodhi Ferreira 95x25; Aiko Okafor 101x25; Aiko Trinh 95x25; Vera Jaramillo 117x25; Malik Navarro 92x25; Rafael Navarro 110x25; Tariq Ferreira 111x25; Luca Zielinski 102x25; Clara Jovanovic 106x25; Luca Quiroga 111x25; Thea Castell 122x25
+[desktop/dark] /customers/cus_0498
+  axe violations: none (contrast incomplete nodes: 20)
+  band white-text worst: 1 month=6.15, Scale=6.17, Tenure=6.32
+  under-44px targets: Skip to content 32x16
+[desktop/dark] /billing
+  axe violations: none (contrast incomplete nodes: 12)
+  band white-text worst: Upgrading shows a simula=7.56, Demo checkout=8.41, Billing=11.21
+  under-44px targets: Skip to content 32x16
+[desktop/dark] /billing/success?mode=demo&plan=team
+  axe violations: none (contrast incomplete nodes: 10)
+  band white-text worst: You're on Team (simulate=12.22, This was a demo checkout=13.02
+  under-44px targets: Skip to content 32x16
+[desktop/dark] /settings
+  axe violations: none (contrast incomplete nodes: 10)
+  band white-text worst: Settings=11.59, Your profile and how Pul=12.33
+  under-44px targets: Skip to content 32x16; BUTTON 56x32
+[mobile/light] /login
+  axe violations: none (contrast incomplete nodes: 4)
+  band white-text worst: Fernway revenue analytic=10.76, Sign in to Pulseboard=11.20, Pulseboard=11.57
+  under-44px targets: none
+[mobile/light] /overview
+  axe violations: none (contrast incomplete nodes: 35)
+  band white-text worst: 18M=8.62, 172 joined · 51 left=9.18, 3M=9.23
+  under-44px targets: Skip to content 32x16
+[mobile/light] /overview?period=18m
+  axe violations: none (contrast incomplete nodes: 36)
+  band white-text worst: 370 joined · 120 left=9.18, 3M=9.23, $33,539=9.24
+  under-44px targets: Skip to content 32x16
+[mobile/light] /customers
+  axe violations: none (contrast incomplete nodes: 3)
+  band white-text worst: Every Fernway account, c=7.96, Customers=12.95
+  under-44px targets: Skip to content 32x16; Rina Ferreira 114x25; Noor Moreau 129x25; Tariq Castell 107x25; Lena Trinh 151x25; Malik Xu 125x25; Amara Jaramillo 128x25; Yara Sorensen 149x25; Ada Jovanovic 156x25; Thea Petrova 156x25; Bodhi Ferreira 137x25; Aiko Okafor 145x25; Aiko Trinh 139x25; Vera Jaramillo 156x25; Malik Navarro 133x25; Rafael Navarro 155x25; Tariq Ferreira 155x25; Luca Zielinski 147x25; Clara Jovanovic 108x25; Luca Quiroga 156x25; Thea Castell 156x25
+[mobile/light] /customers/cus_0498
+  axe violations: none (contrast incomplete nodes: 13)
+  band white-text worst: Lifetime revenue=6.49, Nov 28, 2026=7.09, All customers=7.73
+  under-44px targets: Skip to content 32x16
+[mobile/light] /billing
+  axe violations: none (contrast incomplete nodes: 5)
+  band white-text worst: Upgrading shows a simula=6.08, Demo checkout=9.41, Billing=11.89
+  under-44px targets: Skip to content 32x16
+[mobile/light] /billing/success?mode=demo&plan=team
+  axe violations: none (contrast incomplete nodes: 3)
+  band white-text worst: This was a demo checkout=8.24, You're on Team (simulate=14.06
+  under-44px targets: Skip to content 32x16
+[mobile/light] /settings
+  axe violations: none (contrast incomplete nodes: 4)
+  band white-text worst: Your profile and how Pul=10.33, Settings=13.06
+  under-44px targets: Skip to content 32x16; BUTTON 56x32
+[mobile/dark] /login
+  axe violations: none (contrast incomplete nodes: 4)
+  band white-text worst: Fernway revenue analytic=10.76, Sign in to Pulseboard=11.17, Pulseboard=11.54
+  under-44px targets: none
+[mobile/dark] /overview
+  axe violations: none (contrast incomplete nodes: 35)
+  band white-text worst: 18M=8.62, 172 joined · 51 left=9.18, 3M=9.23
+  under-44px targets: Skip to content 32x16
+[mobile/dark] /overview?period=18m
+  axe violations: none (contrast incomplete nodes: 36)
+  band white-text worst: 370 joined · 120 left=9.18, 3M=9.23, $33,539=9.24
+  under-44px targets: Skip to content 32x16
+[mobile/dark] /customers
+  axe violations: none (contrast incomplete nodes: 3)
+  band white-text worst: Every Fernway account, c=7.96, Customers=12.95
+  under-44px targets: Skip to content 32x16; Rina Ferreira 114x25; Noor Moreau 129x25; Tariq Castell 107x25; Lena Trinh 151x25; Malik Xu 125x25; Amara Jaramillo 128x25; Yara Sorensen 149x25; Ada Jovanovic 154x25; Thea Petrova 154x25; Bodhi Ferreira 137x25; Aiko Okafor 145x25; Aiko Trinh 139x25; Vera Jaramillo 154x25; Malik Navarro 133x25; Rafael Navarro 154x25; Tariq Ferreira 154x25; Luca Zielinski 147x25; Clara Jovanovic 108x25; Luca Quiroga 154x25; Thea Castell 154x25
+[mobile/dark] /customers/cus_0498
+  axe violations: none (contrast incomplete nodes: 13)
+  band white-text worst: Lifetime revenue=6.49, Nov 28, 2026=7.09, All customers=7.73
+  under-44px targets: Skip to content 32x16
+[mobile/dark] /billing
+  axe violations: none (contrast incomplete nodes: 5)
+  band white-text worst: Upgrading shows a simula=6.08, Demo checkout=9.41, Billing=11.89
+  under-44px targets: Skip to content 32x16
+[mobile/dark] /billing/success?mode=demo&plan=team
+  axe violations: none (contrast incomplete nodes: 3)
+  band white-text worst: This was a demo checkout=8.24, You're on Team (simulate=14.06
+  under-44px targets: Skip to content 32x16
+[mobile/dark] /settings
+  axe violations: none (contrast incomplete nodes: 4)
+  band white-text worst: Your profile and how Pul=10.33, Settings=13.06
+  under-44px targets: Skip to content 32x16; BUTTON 56x32
+
+Keyboard focus check:
+tab order: Skip to content > Pulseboard overview > Overview > Customers > Billing > Settings > Log out > Last 3 months > Last 6 months > Last 12 months
+12M focus outline: solid 2px rgb(255, 255, 255)
+summary focus outline: solid 3px rgb(75, 63, 224)
+reduced motion transition on nav pill: 1e-05s
