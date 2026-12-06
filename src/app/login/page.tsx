@@ -12,6 +12,9 @@ export const metadata: Metadata = { title: "Sign in" };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
+  if (isUsingFallbackSecret() && process.env.NODE_ENV === "production") {
+    console.warn("SESSION_SECRET is not set; sessions use the built-in demo secret. Set it before real use.");
+  }
   const next = typeof params.next === "string" ? params.next : "/overview";
   const signedOut = params.signedOut === "1";
   const series = getSeries().slice(1);
@@ -72,12 +75,6 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             )}
 
             <LoginForm next={next} email={DEMO_ACCOUNT.email} password={DEMO_ACCOUNT.password} />
-
-            {isUsingFallbackSecret() && process.env.NODE_ENV === "production" && (
-              <p className="mt-6 text-[12px] text-ink-3">
-                SESSION_SECRET is not set, so sessions are signed with the built-in demo secret. Set it before real use.
-              </p>
-            )}
           </div>
         </div>
       </section>

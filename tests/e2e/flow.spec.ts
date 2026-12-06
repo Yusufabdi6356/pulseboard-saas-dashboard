@@ -23,6 +23,12 @@ test("protected routes redirect to login when signed out", async ({ page }) => {
   await expect(page).toHaveURL(/\/login\?next=%2Fcustomers/);
 });
 
+test("unknown pages return a real 404", async ({ page }) => {
+  const res = await page.goto("/no-such-page");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+});
+
 test("full flow: login, overview, customers, detail, billing, upgrade, settings, logout", async ({ page }, info) => {
   const mobile = info.project.name === "mobile";
 
@@ -50,7 +56,7 @@ test("full flow: login, overview, customers, detail, billing, upgrade, settings,
 
   // Customers: search, filter
   await go(page, "Customers", mobile, info, true);
-  await expect(page.getByRole("heading", { name: "Customers" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Customers", level: 1 })).toBeVisible();
   await expect(page.getByText("500 of 500 customers")).toBeVisible();
   await page.getByPlaceholder("Search name, company or email").fill("physio");
   await expect(page.getByText(/of 500 customers/)).not.toHaveText("500 of 500 customers");

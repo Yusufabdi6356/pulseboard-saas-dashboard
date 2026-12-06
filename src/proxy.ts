@@ -10,8 +10,10 @@ export async function proxy(request: NextRequest) {
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const session = await verifySession(token);
   const onLogin = pathname === "/login";
+  // Only the real app routes need a session; any other path falls through to the 404 page.
+  const isAppRoute = pathname === "/" || /^\/(overview|customers|billing|settings)(\/|$)/.test(pathname);
 
-  if (!session && !onLogin) {
+  if (!session && isAppRoute) {
     const url = new URL("/login", request.url);
     if (pathname !== "/") url.searchParams.set("next", pathname + search);
     const response = NextResponse.redirect(url);

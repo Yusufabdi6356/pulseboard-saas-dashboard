@@ -15,8 +15,8 @@ export default function NotFound() {
       <div className={`${CONTAINER} relative -mt-14`}>
         <div className="pb-card max-w-md p-6">
           <p className="text-ink-2">Customers are listed on the Customers page, with search and filters.</p>
-          <Link href="/customers" className={`${PILL_PRIMARY} mt-5`}>
-            Back to customers
+          <Link href="/overview" className={`${PILL_PRIMARY} mt-5`}>
+            Back to the dashboard
           </Link>
         </div>
       </div>
