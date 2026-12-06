@@ -231,3 +231,75 @@ html {
 a {
   text-underline-offset: 3px;
 }
+
+/* Hover is motion, not just colour: controls lift, nav links grow an underline, the mark tilts. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(a, button) {
+    transition: translate 200ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms, background-color 200ms, color 200ms, border-color 200ms, background-size 250ms ease, text-decoration-color 200ms;
+  }
+  :where(a[class*="rounded"], button):not(:disabled):not(.no-lift):hover {
+    translate: 0 -2px;
+    box-shadow: 0 10px 22px -12px rgb(60 40 160 / 0.45);
+  }
+  :where(a[class*="rounded"], button):not(:disabled):active {
+    translate: 0 0;
+  }
+  header > div > a:first-child > :first-child {
+    transition: rotate 300ms cubic-bezier(0.3, 1.4, 0.5, 1), scale 300ms;
+  }
+  header > div > a:first-child:hover > :first-child {
+    rotate: -10deg;
+    scale: 1.08;
+  }
+}
+
+/* Page changes: a short cross-fade on full loads, and the new page eases in on client navigation. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-enter 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+/* The focus ring inside the white card on the band must not be white. */
+.pb-band .pb-card {
+  --focus: #5b45ff;
+}
+
+/* Login: the MRR line draws itself, the area fills in, then the latest month pings. */
+@keyframes mrr-line {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes mrr-fade {
+  from { opacity: 0; }
+}
+@keyframes mrr-ping {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.mrr-line {
+  stroke-dasharray: 1;
+  animation: mrr-line 1600ms cubic-bezier(0.4, 0, 0.2, 1) 200ms both;
+}
+.mrr-fill {
+  animation: mrr-fade 700ms ease-out 1200ms both;
+}
+.mrr-dot {
+  animation: mrr-fade 300ms ease-out 1700ms both;
+}
+.mrr-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mrr-ping 1.8s ease-out 2s infinite;
+}

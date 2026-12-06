@@ -16,16 +16,42 @@ const mono = JetBrains_Mono({
   weight: ["500", "600"],
 });
 
+const SITE_URL = "https://saas-dashboard-three-coral.vercel.app";
+const DESCRIPTION = "Pulseboard: subscription revenue analytics (MRR, churn, customers, billing) for Fernway, a fictional booking-software company.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Pulseboard", template: "%s · Pulseboard" },
-  description: "Subscription revenue analytics for Fernway, a fictional booking-software company.",
+  description: DESCRIPTION,
+  robots: { index: true, follow: true },
+  openGraph: { type: "website", siteName: "Pulseboard", title: "Pulseboard: SaaS revenue analytics", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Pulseboard: SaaS revenue analytics", description: DESCRIPTION },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Pulseboard",
+  url: SITE_URL,
+  description: DESCRIPTION,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const theme = (await cookies()).get(THEME_COOKIE)?.value === "dark" ? "dark" : "light";
   return (
     <html lang="en" className={`${body.variable} ${mono.variable} ${theme === "dark" ? "dark" : ""} antialiased`}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-[#2a1f7a]"
+        >
+          Skip to content
+        </a>
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </body>
     </html>
   );
 }

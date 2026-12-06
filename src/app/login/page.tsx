@@ -8,7 +8,7 @@ import { formatUsd } from "@/lib/format";
 import { isUsingFallbackSecret } from "@/lib/session";
 import { LoginForm } from "./login-form";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = { title: "Sign in", alternates: { canonical: "/login" } };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
@@ -26,7 +26,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const path = points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
 
   return (
-    <main className="min-h-dvh bg-page">
+    <main id="main" className="min-h-dvh bg-page">
       <section className="pb-band">
         <div className={`${CONTAINER} flex min-h-[76px] items-center py-4 sm:min-h-[84px] sm:py-5`}>
           <Wordmark />
@@ -45,13 +45,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               <p className="text-[14px] font-semibold">
                 {BUSINESS.name} MRR, {formatMonth(series[0].month)} to {formatMonth(latest.month)}
               </p>
-              <p className="num mt-2.5 text-[52px] leading-none font-semibold tracking-[-0.04em]">{formatUsd(latest.mrr)}</p>
+              <p className="mt-2.5 text-[52px] leading-none font-extrabold tracking-[-0.03em] tabular-nums">{formatUsd(latest.mrr)}</p>
               <p className="mt-3 text-[13px] font-semibold">{latest.active} paying customers on Starter, Growth and Scale plans.</p>
               <svg viewBox="-8 -8 416 176" className="mt-6 w-full" aria-hidden="true">
-                <path d={`${path} L400,160 L0,160 Z`} fill="#ffffff" opacity="0.12" />
-                <path d={path} fill="none" stroke="#ffffff" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-                <circle cx={points[points.length - 1][0]} cy={points[points.length - 1][1]} r="12" fill="#ffffff" opacity="0.3" />
-                <circle cx={points[points.length - 1][0]} cy={points[points.length - 1][1]} r="6" fill="#ffffff" />
+                <path className="mrr-fill" d={`${path} L400,160 L0,160 Z`} fill="#ffffff" opacity="0.12" />
+                <path className="mrr-line" pathLength={1} d={path} fill="none" stroke="#ffffff" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+                <circle cx={points[points.length - 1][0]} cy={points[points.length - 1][1]} r="12" fill="#ffffff" opacity="0.3" className="mrr-dot mrr-ping" />
+                <circle cx={points[points.length - 1][0]} cy={points[points.length - 1][1]} r="6" fill="#ffffff" className="mrr-dot" />
               </svg>
             </div>
           </div>
